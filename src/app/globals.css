@@ -1,0 +1,146 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Sakan palette: warm paper, ink navy and a desert-sand accent.
+ * Layout uses logical utilities (ms-*, ps-*, start-*, text-start) so it mirrors in Arabic.
+ */
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.982 0.006 85);
+  --foreground: oklch(0.24 0.035 262);
+  --card: oklch(0.995 0.003 85);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.995 0.003 85);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.27 0.05 262);
+  --primary-foreground: oklch(0.98 0.006 85);
+  --secondary: oklch(0.948 0.014 80);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.955 0.01 80);
+  --muted-foreground: oklch(0.5 0.025 262);
+  --accent: oklch(0.73 0.09 75);
+  --accent-foreground: oklch(0.22 0.03 262);
+  --sand: oklch(0.9 0.04 80);
+  --gold: oklch(0.62 0.1 70);
+  --destructive: oklch(0.55 0.19 27);
+  --success: oklch(0.55 0.11 160);
+  --border: oklch(0.9 0.012 80);
+  --input: oklch(0.88 0.014 80);
+  --ring: oklch(0.62 0.1 70);
+  --chart-1: oklch(0.27 0.05 262);
+  --chart-2: oklch(0.65 0.1 70);
+  --chart-3: oklch(0.55 0.11 160);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), var(--font-plex-arabic), ui-serif, Georgia, serif;
+  --font-arabic: var(--font-plex-arabic), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-sand: var(--sand);
+  --color-gold: var(--gold);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  /* Arabic: IBM Plex Sans Arabic for everything, including display headings. */
+  [dir='rtl'] body {
+    font-family: var(--font-arabic);
+  }
+  [dir='rtl'] .font-display {
+    font-family: var(--font-arabic);
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 45%, transparent);
+  }
+}
+
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Leaflet price pins */
+.price-pin {
+  background: transparent;
+  border: none;
+}
+.price-pin span {
+  display: inline-block;
+  transform: translate(-50%, -100%);
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font:
+    600 12px/1.4 var(--font-inter),
+    var(--font-plex-arabic),
+    sans-serif;
+  background: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgb(20 33 61 / 0.18);
+  transition:
+    background 150ms,
+    color 150ms,
+    transform 150ms;
+}
+.price-pin.is-active span {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+  transform: translate(-50%, -100%) scale(1.12);
+}
+.leaflet-container {
+  font-family: inherit;
+  background: var(--muted);
+}

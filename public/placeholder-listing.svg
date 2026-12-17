@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Photo unavailable">
+  <rect width="800" height="600" fill="#efe8dc"/>
+  <g fill="none" stroke="#c9b48f" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M300 330 400 250l100 80v110H300z"/>
+    <path d="M375 440v-60h50v60"/>
+  </g>
+  <text x="400" y="500" text-anchor="middle" font-family="system-ui, sans-serif" font-size="26" fill="#a8916a">Sakan · سكن</text>
+</svg>
