@@ -81,7 +81,7 @@ messages/            en.json, ar.json
 
 ## Deploy (Vercel)
 
-1. Import the repo in Vercel (framework preset: Next.js).
+1. Import the repo in Vercel (framework preset: Next.js). [`vercel.json`](vercel.json) pins the install and build to pnpm 11.3.0.
 2. Set `API_URL` (the deployed API, e.g. on Render or Railway), `NEXT_PUBLIC_SOCKET_URL` (same host) and `NEXT_PUBLIC_SITE_URL`.
 3. On the API, set `WEB_ORIGIN` to the Vercel URL so CORS and the socket accept it.
 
